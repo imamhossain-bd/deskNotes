@@ -1,7 +1,7 @@
 # DeskNotes
 
 > **Your thoughts. Your goals. Your tasks.**  
-> A fast, local-first, cross-platform floating sticky notes, checklists, and reminders desktop application for **Linux** and **Windows**, built with **Tauri 2**, **Rust**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Embedded SQLite**.
+> A fast, local-first, cross-platform floating sticky notes, checklists, and reminders desktop application for **Linux** and **Windows**, built with **Tauri 2**, **Rust**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Embedded MySQL**.
 
 ---
 
