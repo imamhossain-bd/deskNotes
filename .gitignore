@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+src-tauri/target/
+
+# Environment & secrets (NEVER commit database credentials)
+.env
+.env.local
+*.env
+
+# IDE & OS
+.DS_Store
+.vscode/
+*.swp
+
