@@ -79,6 +79,22 @@ Once installed, **DeskNotes checks for updates automatically**. Whenever a new v
 
 ---
 
+## Uninstall
+
+### Linux (Ubuntu / Debian)
+```bash
+sudo apt remove -y desk-notes
+```
+*(Optional — also remove all saved notes & local settings:)*
+```bash
+rm -rf ~/.local/share/com.desknotes.desktop ~/.config/com.desknotes.desktop
+```
+
+### Windows (10 / 11)
+- Open **Settings → Apps → Installed apps**, search for **DeskNotes**, and click **Uninstall**.
+
+---
+
 ## For Developers (Build from Source)
 
 <details>
