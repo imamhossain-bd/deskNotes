@@ -68,6 +68,15 @@ export function MarkdownPreview({ content }: MarkdownPreviewProps) {
             </h2>
           );
         }
+        const numberedMatch = line.match(/^(\d+\.)\s(.*)$/);
+        if (numberedMatch) {
+          return (
+            <div key={i} className="flex gap-2 pl-1">
+              <span className="font-semibold text-amber-400">{numberedMatch[1]}</span>
+              <span>{renderInline(numberedMatch[2])}</span>
+            </div>
+          );
+        }
         if (line.startsWith('- ') || line.startsWith('* ')) {
           return (
             <div key={i} className="flex gap-2 pl-1">

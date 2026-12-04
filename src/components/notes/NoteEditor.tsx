@@ -16,6 +16,7 @@ import {
 import { noteService } from '../../services/noteService';
 import { NOTE_COLORS, type Note, type NoteColor, type SaveStatus, type Tag } from '../../types/note';
 import { useNoteStore } from '../../stores/useNoteStore';
+import { handleListEnter } from '../../utils/listContinuation';
 import { NoteChecklist } from '../checklist/NoteChecklist';
 import { MarkdownPreview } from './MarkdownPreview';
 
@@ -424,6 +425,17 @@ export function NoteEditor({ note }: NoteEditorProps) {
         ) : (
           <textarea
             value={content}
+            onKeyDown={(e) => {
+              const el = e.currentTarget;
+              handleListEnter(e, content, (nextVal, cursorPos) => {
+                setContent(nextVal);
+                scheduleAutoSave(title, nextVal);
+                requestAnimationFrame(() => {
+                  el.selectionStart = cursorPos;
+                  el.selectionEnd = cursorPos;
+                });
+              });
+            }}
             onChange={(e) => {
               const val = e.target.value;
               setContent(val);

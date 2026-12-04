@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { noteService } from '../../services/noteService';
 import { NOTE_COLORS, type Note, type NoteColor, type SaveStatus } from '../../types/note';
+import { handleListEnter } from '../../utils/listContinuation';
 import { NoteChecklist } from '../checklist/NoteChecklist';
 
 interface StickyNoteWindowProps {
@@ -293,6 +294,17 @@ export function StickyNoteWindow({ noteId }: StickyNoteWindowProps) {
           }}
           onBlur={() => {
             isFocusedRef.current = false;
+          }}
+          onKeyDown={(e) => {
+            const el = e.currentTarget;
+            handleListEnter(e, content, (nextVal, cursorPos) => {
+              setContent(nextVal);
+              scheduleSave(title, nextVal);
+              requestAnimationFrame(() => {
+                el.selectionStart = cursorPos;
+                el.selectionEnd = cursorPos;
+              });
+            });
           }}
           onChange={(e) => {
             const val = e.target.value;
