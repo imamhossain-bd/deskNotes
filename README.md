@@ -1,169 +1,107 @@
 # DeskNotes
 
 > **Your thoughts. Your goals. Your tasks.**  
-> A fast, local-first, cross-platform floating sticky notes, checklists, and reminders desktop application for **Linux** and **Windows**, built with **Tauri 2**, **Rust**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Embedded MySQL**.
+> A fast, lightweight, local-first floating sticky notes, checklists, and reminders desktop app for **Windows** and **Linux**.
+
+[![Latest Release](https://img.shields.io/github/v/release/imamhossain-bd/deskNotes?style=flat-square&color=f59e0b)](https://github.com/imamhossain-bd/deskNotes/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/imamhossain-bd/deskNotes/releases/latest)
 
 ---
 
-## Features
+## Download & Install (No Setup Required)
 
-- **Independent Floating Sticky Note Windows**
-  - Each note opens in its own frameless, draggable, resizable window with 6 color themes (`Amber`, `Sky`, `Emerald`, `Rose`, `Violet`, `Slate`).
-  - Per-note **Opacity (`55%–100%`)** and **Font Size (`11px–20px`)** controls.
-  - Window position, size, color, and display mode automatically persist across app and OS restarts.
-- **Desktop Mode & Always on Top**
-  - Pin critical notes above all other applications (**Always on Top**), or keep them in normal **Desktop** window stacking.
-- **Interactive Checklists & Daily Planner**
-  - Add checklist tasks directly inside floating notes or the Dashboard with priorities (`Low`, `Medium`, `High`, `Urgent`), due dates, and a live completion progress bar.
-  - Unified **Daily Tasks** view with `All`, `Today`, `Upcoming`, `Overdue`, and `Completed` filters.
-- **Reminders & Native OS Notifications**
-  - Schedule one-time or recurring (`Daily`, `Weekly`, `Monthly`) reminders with quick presets (`+15m`, `+1h`, `Tomorrow 9 AM`).
-  - Native desktop notifications on Windows and Linux via `tauri-plugin-notification`, with **Snooze (`10m` / `1h`)** and **Done** actions.
-- **Tags, Search, Markdown Preview & Templates**
-  - Organize notes with `#tags`, search by title/content, filter by color/tag/archive/trash, preview Markdown (`#`, `**bold**`, `` `code` ``, lists, links), duplicate notes, or create from templates (`Daily Goals`, `Bug Tracker`, `Meeting Notes`).
-- **Zero-Config Embedded SQLite + Safe Trash & Backup**
-  - Runs out of the box with an embedded SQLite database (`desknotes.db` in the OS app data directory)—no MySQL, Docker, or external server setup required.
-  - Soft-delete to **Trash** with restore, plus one-click **Local JSON Backup** export.
-- **System Tray, Autostart & 1-Click Auto-Updater**
-  - System tray menu: `New Floating Note`, `Show All Notes`, `Hide All Notes`, `Open Dashboard`, `Quit DeskNotes`.
-  - Optional login autostart (`tauri-plugin-autostart`) and 1-click in-app updates via GitHub Releases (`tauri-plugin-updater`).
+DeskNotes runs completely offline with its own built-in database—no extra software, Node.js, or database setup is needed.
 
----
+### Windows (10 / 11)
 
-## Tech Stack
+**Option 1 — Direct Download (Recommended):**
+1. Go to the [**Latest Release**](https://github.com/imamhossain-bd/deskNotes/releases/latest) page.
+2. Under **Assets**, download **`DeskNotes_0.1.0_x64-setup.exe`** (or `.msi`).
+3. Double-click the downloaded file and follow the installer.
 
-| Layer | Technology |
-| --- | --- |
-| Desktop Shell & Backend | Tauri 2, Rust, `tokio`, `sqlx` (SQLite + migrations) |
-| Frontend UI | React 19, TypeScript, Vite, Tailwind CSS v4, Zustand, Lucide Icons |
-| Native Plugins | `notification`, `autostart`, `updater`, `process` |
-| CI/CD | GitHub Actions (`ubuntu-24.04` & `windows-latest`) |
-
----
-
-## Quick Install (1-Command — No Setup Required)
-
-Anyone can install **DeskNotes** directly on their PC with a single command (no cloning, no Node/Rust, and no database setup needed):
-
-### Linux (Ubuntu / Debian)
-```bash
-curl -fsSL https://raw.githubusercontent.com/imamhossain-bd/deskNotes/main/install.sh | bash
-```
-
-### Windows (10 / 11 — PowerShell)
+**Option 2 — 1-Command Install (PowerShell):**
 ```powershell
 irm https://raw.githubusercontent.com/imamhossain-bd/deskNotes/main/install.ps1 | iex
 ```
 
 ---
 
-## Manual Install (Pre-built Releases)
+### Linux (Ubuntu 22.04 / 24.04, Debian, Linux Mint, Pop!_OS)
 
-Download the latest installer for your OS from the [Releases](https://github.com/imamhossain-bd/deskNotes/releases) page:
-
-### Linux (Ubuntu / Debian)
-
-**Option 1 — `.deb` package:**
+**Option 1 — 1-Command Install (Recommended):**
+Open your terminal and run:
 ```bash
-sudo apt install ./DeskNotes_0.1.0_amd64.deb
+curl -fsSL https://raw.githubusercontent.com/imamhossain-bd/deskNotes/main/install.sh | bash
 ```
+Once finished, open **DeskNotes** from your Applications menu or run `desknotes`.
 
-**Option 2 — `.AppImage`:**
-```bash
-chmod +x DeskNotes_0.1.0_amd64.AppImage
-./DeskNotes_0.1.0_amd64.AppImage
-```
-
-### Windows (10 / 11)
-
-- Download `DeskNotes_0.1.0_x64-setup.exe` (NSIS installer) or `DeskNotes_0.1.0_x64_en-US.msi` from [Releases](https://github.com/imamhossain-bd/deskNotes/releases) and double-click to install.
-
----
-
-## Development Setup (Build from Source)
-
-### Linux (Ubuntu 24.04 / Debian)
-
-1. **Install system dependencies, Node.js (v20+), and Rust:**
+**Option 2 — Manual `.deb` Install:**
+1. Download **`DeskNotes_0.1.0_amd64.deb`** from the [**Latest Release**](https://github.com/imamhossain-bd/deskNotes/releases/latest) page.
+2. Install it by double-clicking or running:
    ```bash
-   sudo apt update && sudo apt install -y pkg-config build-essential libglib2.0-dev libgtk-3-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf curl file
-   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-   source "$HOME/.cargo/env"
+   sudo apt install ./DeskNotes_0.1.0_amd64.deb
    ```
 
-2. **Clone, install npm dependencies, and run in development mode:**
+**Option 3 — Portable `.AppImage` (Any Linux Distro):**
+1. Download **`DeskNotes_0.1.0_amd64.AppImage`** from [**Latest Release**](https://github.com/imamhossain-bd/deskNotes/releases/latest).
+2. Make it executable and run:
    ```bash
-   git clone https://github.com/imamhossain-bd/deskNotes.git
-   cd deskNotes
-   npm install
-   npm run tauri dev
-   ```
-
-3. **Build production Linux packages (`.deb` / `.AppImage`):**
-   ```bash
-   npm run tauri build
+   chmod +x DeskNotes_0.1.0_amd64.AppImage
+   ./DeskNotes_0.1.0_amd64.AppImage
    ```
 
 ---
 
-### Windows (10 / 11 — PowerShell)
+## 1-Click Automatic Updates
 
-1. **Install prerequisites:**
-   - [Node.js (LTS)](https://nodejs.org/)
-   - [Rust (`rustup-init.exe`)](https://rustup.rs/)
-   - [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) (select **Desktop development with C++**)
-   - Microsoft Edge WebView2 (pre-installed on Windows 10/11)
+Once installed, **DeskNotes checks for updates automatically**. Whenever a new version is released, an **"Update & Restart (1-Click)"** banner appears inside the Dashboard—just click it to update without re-downloading manually.
 
-2. **Clone, install npm dependencies, and run in development mode:**
-   ```powershell
-   git clone https://github.com/imamhossain-bd/deskNotes.git
-   cd deskNotes
-   npm install
-   npm run tauri dev
-   ```
+---
 
-3. **Build production Windows installers (`.exe` / `.msi`):**
-   ```powershell
-   npm run tauri build
-   ```
+## Features
+
+- **Floating Sticky Notes:** Open each note in its own draggable, resizable window with 6 color themes (`Amber`, `Sky`, `Emerald`, `Rose`, `Violet`, `Slate`), adjustable **Opacity (`55%–100%`)**, and **Font Size (`11px–20px`)**.
+- **Pin on Desktop:** Switch between **Always on Top** (pinned above other windows) and **Desktop** mode. Positions and sizes are saved across restarts.
+- **Checklists & Daily Tasks:** Add to-do items inside any note with priorities (`Low`, `Medium`, `High`, `Urgent`), due dates, and `Today / Upcoming / Overdue / Completed` views.
+- **Reminders & Notifications:** Schedule one-time or recurring (`Daily`, `Weekly`, `Monthly`) reminders with quick presets (`+15m`, `+1h`, `Tomorrow 9 AM`), **Snooze**, and native OS notifications.
+- **Tags, Search, Markdown & Templates:** Organize with `#tags`, search notes, preview Markdown, duplicate notes, or use built-in templates (`Daily Goals`, `Bug Tracker`, `Meeting Notes`).
+- **Safe Trash & Backup:** Soft-delete to **Trash** with restore, export local JSON backups in 1 click, and toggle **Autostart on Login**.
+- **System Tray:** Quick access to `New Floating Note`, `Show All Notes`, `Hide All Notes`, and `Open Dashboard`.
 
 ---
 
 ## Keyboard Shortcuts
 
-- `Ctrl + N` — Create a new note
-- `Ctrl + F` — Focus search bar
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl + N` | Create a new note |
+| `Ctrl + F` | Focus search bar |
 
 ---
 
-## Project Structure
+## For Developers (Build from Source)
 
-```text
-deskNotes/
-├── .github/workflows/release.yml   # Automated Windows & Linux release workflow
-├── docs/                           # Database schema, release checklist, publish guide
-├── src/                            # React + TypeScript + Tailwind frontend
-│   ├── app/                        # Root router (Dashboard vs Floating StickyNoteWindow)
-│   ├── components/                 # Dashboard, NoteEditor, StickyNoteWindow, Checklist, UpdateBanner
-│   ├── services/                   # Typed Tauri IPC command wrappers
-│   ├── stores/                     # Zustand state management
-│   ├── styles/                     # Tailwind v4 & dark theme styles
-│   └── types/                      # Shared TypeScript interfaces
-└── src-tauri/                      # Rust + Tauri 2 backend
-    ├── capabilities/               # Window & plugin permissions
-    ├── migrations/                 # Versioned SQLite SQLx migrations
-    └── src/
-        ├── commands/               # Tauri commands (notes, checklists, tags, reminders, backup)
-        ├── db/                     # Embedded SQLite connection & migration runner
-        ├── models/                 # Rust data models
-        ├── services/               # Parameterized SQLx queries
-        ├── tray/                   # System tray menu
-        └── windows/                # Multi-window lifecycle & position persistence
+<details>
+<summary>Click to expand Linux & Windows build instructions</summary>
+
+### Prerequisites
+- **Node.js** (v20+)
+- **Rust** (`rustup`)
+- **Linux (Ubuntu/Debian) system packages:**
+  ```bash
+  sudo apt update && sudo apt install -y pkg-config build-essential libglib2.0-dev libgtk-3-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf curl file
+  ```
+- **Windows:** [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) (Desktop development with C++) & Edge WebView2 (pre-installed on Windows 10/11).
+
+### Run Locally or Build
+```bash
+git clone https://github.com/imamhossain-bd/deskNotes.git
+cd deskNotes
+npm install
+npm run tauri dev     # Development mode
+npm run tauri build   # Production installer
 ```
 
----
+For publishing releases, see [`docs/publish-and-update-guide.md`](docs/publish-and-update-guide.md).
 
-## Publishing & 1-Click Updates
-
-Automated cross-platform builds and signed updater manifests (`latest.json`) are configured in [`.github/workflows/release.yml`](.github/workflows/release.yml). See [`docs/publish-and-update-guide.md`](docs/publish-and-update-guide.md) for the step-by-step release instructions.
-
+</details>
