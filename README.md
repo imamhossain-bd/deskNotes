@@ -8,6 +8,16 @@
 
 ---
 
+## Screenshots
+
+### Floating Sticky Notes on Desktop
+![DeskNotes Floating Sticky Notes](docs/screenshots/desktop-sticky-notes.png)
+
+### Dashboard, Checklists & Task Management
+![DeskNotes Dashboard](docs/screenshots/dashboard.png)
+
+---
+
 ## Download & Install (No Setup Required)
 
 DeskNotes runs completely offline with its own built-in database—no extra software, Node.js, or database setup is needed.
