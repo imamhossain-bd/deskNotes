@@ -50,6 +50,11 @@ jobs:
           RAW_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         run: |
           CLEAN_KEY=$(printf '%s' "$RAW_KEY" | tr -d ' \t\r\n')
+          if [[ "$CLEAN_KEY" == *"=="* ]]; then
+            CLEAN_KEY="${CLEAN_KEY%%==*}== "
+            CLEAN_KEY="${CLEAN_KEY% }"
+          fi
+          echo "Sanitized key length: ${#CLEAN_KEY}"
           echo "::add-mask::$CLEAN_KEY"
           echo "TAURI_SIGNING_PRIVATE_KEY=$CLEAN_KEY" >> "$GITHUB_ENV"
 
@@ -59,7 +64,8 @@ jobs:
         env:
           RAW_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         run: |
-          $clean = $env:RAW_KEY -replace '\s+', ''
+          $clean = ($env:RAW_KEY -replace '\s+', '') -replace '^(.*?==).*$', '$1'
+          Write-Output "Sanitized key length: $($clean.Length)"
           Write-Output "::add-mask::$clean"
           "TAURI_SIGNING_PRIVATE_KEY=$clean" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
