@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { listen } from '@tauri-apps/api/event';
 import { Calendar, CheckCircle2, Circle, Flag, Plus, Trash2 } from 'lucide-react';
 import { noteService } from '../../services/noteService';
 import type { ChecklistItem, TaskPriority } from '../../types/note';
@@ -58,6 +59,19 @@ export function NoteChecklist({ noteId, compact = false, darkText = false }: Not
 
   useEffect(() => {
     void load();
+
+    let unlisten: (() => void) | undefined;
+    if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
+      void listen('notes-changed', () => {
+        void load();
+      }).then((fn) => {
+        unlisten = fn;
+      });
+    }
+
+    return () => {
+      if (unlisten) unlisten();
+    };
   }, [noteId]);
 
   const handleAdd = async (e: React.FormEvent) => {

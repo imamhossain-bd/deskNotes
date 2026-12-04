@@ -49,7 +49,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDg5RkQzODFDNTYxRThBOEMKUldTTWloNVdIRGo5aVMvN0pOWlVUbHR1Q2o4Zm9KZm9nQ0I1SUh0aVNBNExNVXBBbVM2dUNNSEIK",
       "endpoints": [
-        "https://github.com/imamhossain-bd/desknotes/releases/latest/download/latest.json"
+        "https://github.com/imamhossain-bd/deskNotes/releases/latest/download/latest.json"
       ]
     }
   }

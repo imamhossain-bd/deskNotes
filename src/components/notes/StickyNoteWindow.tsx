@@ -27,12 +27,19 @@ export function StickyNoteWindow({ noteId }: StickyNoteWindowProps) {
   const [error, setError] = useState<string | null>(null);
   const debounceRef = useRef<number | null>(null);
   const isEditingRef = useRef(false);
+  const isFocusedRef = useRef(false);
 
   const loadNote = async () => {
     try {
-      const data = await noteService.get(noteId);
+      const [data, checklistItems] = await Promise.all([
+        noteService.get(noteId),
+        noteService.listChecklist(noteId).catch(() => []),
+      ]);
       setNote(data);
-      if (!isEditingRef.current) {
+      if (checklistItems.length > 0) {
+        setShowChecklist(true);
+      }
+      if (!isEditingRef.current && !isFocusedRef.current) {
         setTitle(data.title);
         setContent(data.content);
       }
@@ -70,7 +77,7 @@ export function StickyNoteWindow({ noteId }: StickyNoteWindowProps) {
       try {
         const updated = await noteService.update({
           id: noteId,
-          title: nextTitle.trim() || 'Untitled Note',
+          title: nextTitle,
           content: nextContent,
         });
         setNote(updated);
@@ -263,18 +270,30 @@ export function StickyNoteWindow({ noteId }: StickyNoteWindowProps) {
           type="text"
           value={title}
           maxLength={200}
+          onFocus={() => {
+            isFocusedRef.current = true;
+          }}
+          onBlur={() => {
+            isFocusedRef.current = false;
+          }}
           onChange={(e) => {
             const val = e.target.value;
             setTitle(val);
             scheduleSave(val, content);
           }}
-          placeholder="Note title…"
+          placeholder="Untitled Note"
           className="mb-2 w-full bg-transparent text-sm font-bold placeholder-current/45 focus:outline-none"
         />
 
         <textarea
           value={content}
           style={{ fontSize: `${note.fontSize ?? 13}px` }}
+          onFocus={() => {
+            isFocusedRef.current = true;
+          }}
+          onBlur={() => {
+            isFocusedRef.current = false;
+          }}
           onChange={(e) => {
             const val = e.target.value;
             setContent(val);

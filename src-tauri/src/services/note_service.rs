@@ -57,8 +57,7 @@ pub async fn create_note(pool: &SqlitePool, input: CreateNoteInput) -> Result<No
     let title = input
         .title
         .map(|t| t.trim().to_string())
-        .filter(|t| !t.is_empty())
-        .unwrap_or_else(|| "Untitled Note".to_string());
+        .unwrap_or_default();
     let content = input.content.unwrap_or_default();
     let color = input.color.unwrap_or_else(|| "yellow".to_string());
     let window_mode = match input.window_mode.as_deref() {

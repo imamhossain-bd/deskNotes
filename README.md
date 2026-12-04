@@ -41,7 +41,23 @@
 
 ---
 
-## Install (Pre-built Releases)
+## Quick Install (1-Command — No Setup Required)
+
+Anyone can install **DeskNotes** directly on their PC with a single command (no cloning, no Node/Rust, and no database setup needed):
+
+### Linux (Ubuntu / Debian)
+```bash
+curl -fsSL https://raw.githubusercontent.com/imamhossain-bd/deskNotes/main/install.sh | bash
+```
+
+### Windows (10 / 11 — PowerShell)
+```powershell
+irm https://raw.githubusercontent.com/imamhossain-bd/deskNotes/main/install.ps1 | iex
+```
+
+---
+
+## Manual Install (Pre-built Releases)
 
 Download the latest installer for your OS from the [Releases](https://github.com/imamhossain-bd/deskNotes/releases) page:
 

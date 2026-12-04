@@ -80,7 +80,7 @@ export function NoteEditor({ note }: NoteEditorProps) {
     debounceRef.current = window.setTimeout(() => {
       void updateNote({
         id: latestRef.current.id,
-        title: latestRef.current.title.trim() || 'Untitled Note',
+        title: latestRef.current.title,
         content: latestRef.current.content,
       });
     }, 650);
